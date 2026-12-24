@@ -1,0 +1,17 @@
+pull_request_rules:
+  - name: db145 team-gated merge
+    conditions:
+      - base=main
+      - label=db145-merge
+      - "author=@eyer-mgfy-db01a-org/db145-mergers"
+    actions:
+      merge:
+        method: merge
+
+queue_rules:
+  - name: db145q
+    queue_conditions:
+      - label=db145-queue
+      - "author=@eyer-mgfy-db01a-org/db145-mergers"
+    merge_conditions:
+      - check-success=db145-gate
